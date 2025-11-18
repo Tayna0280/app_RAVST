@@ -1,26 +1,35 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Speech from "expo-speech";
 import { useEffect } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { icons } from "../../assets/icons/imageMap";
 
 export default function FalarScreen() {
-  const { texto } = useLocalSearchParams();
+  const { texto, icon } = useLocalSearchParams();
   const router = useRouter();
+
+  const iconSource = icon ? icons[String(icon)] : null;
 
   const falarAgora = () => {
     Speech.stop();
     Speech.speak(String(texto), {
       language: "pt-BR",
-      rate: 0.9,
+      rate: 1.0,
     });
   };
 
-  useEffect(() => {
-    falarAgora();
-  }, [texto]);
+    useEffect(() => {
+      setTimeout(() => {
+        falarAgora();
+      }, 10); // pequeno delay
+    }, [texto]);
 
   return (
     <View style={styles.container}>
+      {iconSource && (
+        <Image source={iconSource} style={styles.iconCategoria} />
+      )}
+
       <Text style={styles.frase}>{texto}</Text>
 
       <TouchableOpacity style={styles.botao} onPress={falarAgora}>
@@ -36,7 +45,12 @@ export default function FalarScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: "center", justifyContent: "center" },
-  frase: { fontSize: 40, fontWeight: "bold", marginBottom: 40, textAlign: "center" },
+  frase: {
+    fontSize: 40,
+    fontWeight: "bold",
+    marginBottom: 40,
+    textAlign: "center",
+  },
   botao: {
     backgroundColor: "#4e9bde",
     padding: 20,
@@ -46,4 +60,9 @@ const styles = StyleSheet.create({
   botaoTexto: { color: "#fff", fontSize: 22 },
   voltar: { padding: 10 },
   voltarTexto: { fontSize: 20, color: "blue" },
+  iconCategoria: {
+    width: 100,
+    height: 100,
+    marginBottom: 20,
+  },
 });

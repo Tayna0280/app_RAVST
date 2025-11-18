@@ -35,7 +35,14 @@ export default function HomeScreen() {
             style={[styles.card, { backgroundColor: item.color }]}
             onPress={() => {
               falarSempre(item.label);
-              router.push(`/categoria/${item.label}`);
+              router.push({
+                pathname: "/categoria/[nome]",
+                params: { 
+                  nome: item.label, 
+                  icon: item.image
+                },
+              });
+
             }}
           >
             <Image source={item.image} style={styles.image} />
@@ -48,16 +55,21 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, alignItems: "center", padding: 40, backgroundColor: "#f5f5f5" },
-  title: { fontSize: 28, fontWeight: "bold", marginBottom: 20 },
+  container: { flexGrow: 1, alignItems: "center",justifyContent: "center", padding: 40, backgroundColor: "#f5f5f5" },
+  title: { fontSize: 28, fontWeight: "700", marginBottom: 20, color: "#333", },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center" },
   card: {
-    width: 150, height: 150,
+    width: 130, height: 150,
     borderRadius: 20,
     margin: 10,
     alignItems: "center",
     justifyContent: "center",
+     shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 5,
   },
-  image: { width: 90, height: 90, marginBottom: 10 },
+  image: { width: 100, height: 100, marginBottom: 10 },
   text: { fontSize: 20, color: "#fff", fontWeight: "bold" },
+  
 });
